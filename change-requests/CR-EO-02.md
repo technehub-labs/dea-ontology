@@ -42,7 +42,7 @@ This CR implements that directive.
 
 | Subset | Definition | Cross-sector reuse |
 |---|---|---|
-| **natively-reusable big topics** | Subject matter that is **the same** across multiple sectors and therefore should be authored once and imported (not redefined). Examples: charging / billing primitives, identity / authentication primitives, observability / AIOps primitives, network-as-a-service primitives, message-bus / event-stream primitives. | Strong candidates for promotion to `technehub-labs/eo-shared-technology-primitives` (a sibling repo) or to the parent EO repo's `axioms/` extension. |
+| **natively-reusable big topics** | Subject matter that is **the same** across multiple sectors and therefore should be authored once and imported (not redefined). Examples: charging / billing primitives, identity / authentication primitives, observability / AIOps primitives, network-as-a-service primitives, message-bus / event-stream primitives. | Potential candidates for promotion to a governed shared-primitive authority; the location and ownership are decided under D-06 before Phase 2.3b. |
 | **technology-type** | Subject matter that is **telecom-specific** but reusable within the telecom sector across multiple operators / vendors. Examples: 3GPP-defined network functions (AMF, SMF, UPF), TMForum SID entities (Customer, Service, Resource), GSMA-defined identifiers (IMSI, MSISDN, ICCID). | Sector-internal reuse. Not promoted to cross-sector. |
 | **domain-specific** | Single-operator or single-deployment concerns (vendor-specific configuration, deployment-instance identifiers, internal-only topology). | Not reused. Lives only in operator-private extensions. |
 
@@ -87,7 +87,7 @@ This CR implements that directive.
 3. **Reusable subset is minimal at first.** The initial telecom sector declares at most 5–8 natively-reusable big topics. The selection criteria are explicit (see decision D-05; decision gate Phase 2.3b) — every topic must clear the "used in at least one other sector candidate" bar, or be on a documented roadmap for cross-sector use.
 4. **`oecc:` header on every axiom file.** Per Axiom 1 of EO-01 — this is structural, not optional. The `oecc:` header includes the area + reusability classification per Constraint 1.
 5. **Lifecycle policy per Axiom 3 of EO-01.** Semver (breaking axiom change = major bump); mapping-to-replacement declared for any deprecation.
-6. **Methodical + incremental.** Per the 2026-08-27 directive. Each phase lands in a single PR with full scorecard + verification; no big-bang rollouts.
+6. **Methodical + incremental.** Per the 2026-08-27 directive. Each phase lands as a coordinated ESA/EO delivery unit, normally one PR per repository, with full scorecard + verification; no big-bang rollouts.
 7. **No content outside the telecom sector.** This CR ships telecom content only. Cloud-service-provider and other sectors are deferred to CR-EO-03+.
 8. **Land-as-authored.** This CR doc ships verbatim into `change-requests/CR-EO-02.md`. Sector content lands in paired ESA/EO sector folders; both follow the shared decision register and paired phase-gate review before any Phase 2.x PR is opened.
 
@@ -180,8 +180,6 @@ The following numbered decisions replace the informal and undefined numbered-pic
 
 ## Definition of Done for this proposal PR
 
-## Definition of Done for this proposal PR
-
 This proposal PR ships ONLY:
 
 1. Repository state — `technehub-labs/dea-ontology` at Phase 1 merged state (currently `802c183`).
@@ -202,8 +200,6 @@ This proposal PR ships ONLY:
 ## Decision status
 
 Decision status and approval gates are maintained in the shared decision register above. No open decision is silently treated as selected.
-
-## References
 
 ## References
 
