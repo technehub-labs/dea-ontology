@@ -69,15 +69,13 @@ This CR implements that directive.
 
 ## Boundaries with sibling CRs
 
-## Boundaries with sibling CRs
-
 | Concern | Owner | Cross-ref |
 |---|---|---|
 | Telecom semantic-layer architecture (vocabularies, taxonomy, thesaurus, ontology-as-layer, KG) | ESA-02 | EO-02 axioms implement ESA-02 semantic-layer architecture |
 | Telecom formal OWL/RDF axioms + area + reusability split | EO-02 | ESA-02 semantic-layer architecture references EO-02 area split |
 | Sector upper-ontology choice + reasoning profile | EO-02 | ESA-02 vocabulary governance respects EO-02 profile |
 | Sector lifecycle policy (semver + mapping-to-replacement) | EO-02 | ESA-02 vocabulary lifecycle policy aligns with EO-02 ontology lifecycle |
-| Cross-sector reusable technology primitives | EO-02 (extracted to `eo-shared-technology-primitives` or EO `axioms/reusable/` per D-06) | ESA-02 vocabulary governance for shared primitives |
+| Cross-sector reusable technology primitives | EO-02 (at the location selected under D-06) | ESA-02 vocabulary governance for shared primitives |
 | Cross-ontology mappings (TMForum SID, 3GPP, GSMA, …) | EO-02 | Mappings are EO assets (formal); ESA references them in concept-graph topology |
 | Registry entry for telecom sector | EO-02 + ESA-02 (paired) | Both register through AR (CR-AR-01) |
 | Phase 4 promotion of `dea-catalog-ontologies` | CR-EO-04 / CR-ESA-04 | Telecom patterns inform promotion mechanics |
@@ -86,12 +84,12 @@ This CR implements that directive.
 
 1. **Two-axis split is non-negotiable.** Per the 2026-08-27 directive. Every axiom file declares its area (`business-area` or `technology-area`) and its reusability classification (`reusable` / `type` / `domain`) in the `oecc:` header. Violations are non-conformant by definition.
 2. **No conflation across the split.** Business-area axioms must not import technology-area axioms; technology-area axioms may import business-area axioms only when the technology serves the business (e.g. a charging-service axiom may reference the Product entity in business-area). The directionality is one-way: business-area is upstream.
-3. **Reusable subset is minimal at first.** The initial telecom sector declares at most 5–8 natively-reusable big topics. The selection criteria are explicit (see Phase 2.2 below) — every topic must clear the "used in at least one other sector candidate" bar, or be on a documented roadmap for cross-sector use.
+3. **Reusable subset is minimal at first.** The initial telecom sector declares at most 5–8 natively-reusable big topics. The selection criteria are explicit (see decision D-05; decision gate Phase 2.3b) — every topic must clear the "used in at least one other sector candidate" bar, or be on a documented roadmap for cross-sector use.
 4. **`oecc:` header on every axiom file.** Per Axiom 1 of EO-01 — this is structural, not optional. The `oecc:` header includes the area + reusability classification per Constraint 1.
 5. **Lifecycle policy per Axiom 3 of EO-01.** Semver (breaking axiom change = major bump); mapping-to-replacement declared for any deprecation.
 6. **Methodical + incremental.** Per the 2026-08-27 directive. Each phase lands in a single PR with full scorecard + verification; no big-bang rollouts.
 7. **No content outside the telecom sector.** This CR ships telecom content only. Cloud-service-provider and other sectors are deferred to CR-EO-03+.
-8. **Land-as-authored.** This CR doc ships verbatim into `change-requests/CR-EO-02.md`. Sector content lands in paired ESA/EO sector folders; both go through a phase-pick review before any Phase 2.x PR is opened.
+8. **Land-as-authored.** This CR doc ships verbatim into `change-requests/CR-EO-02.md`. Sector content lands in paired ESA/EO sector folders; both follow the shared decision register and paired phase-gate review before any Phase 2.x PR is opened.
 
 ## Phasing rule (per the 2026-08-27 directive)
 
@@ -141,8 +139,8 @@ CR-ESA-02 and CR-EO-02 are delivered as paired, phase-aligned changes. A phase m
 | **2.1** | Sector declaration and evolution path | sectors/telecom-operator/README.md; tenets/01-sector-declaration.md; sector CHANGELOG.md | sectors/telecom-operator/README.md; tenets/01-sector-declaration.md; sector CHANGELOG.md |
 | **2.2** | Sector commitments and foundational declarations | Extensions to the three ESA tenets, with ECF derivations and area/reusability implications | Extensions to the three EO tenets, with ECF derivations; upper-ontology and reasoning-profile decisions recorded here |
 | **2.3a** | Business-area semantic foundation | Business vocabularies, taxonomy, thesaurus and KG assertions | Business-area ontology axioms |
-| **2.3b** | Natively reusable technology topics | ESA semantic-layer assets that reference, never copy, the approved shared primitives | Reusable technology ontology axioms and their shared-primitive import/reference contract |
-| **2.3c** | Telecom technology-type topics | Telecom-sector reusable vocabularies and semantic-layer assets | Telecom technology-type ontology axioms |
+| **2.3b** | Natively reusable technology topics | ESA semantic-layer assets that reference, never copy, the shared primitives selected under D-06 | Reusable technology ontology axioms and their shared-primitive import/reference contract |
+| **2.3c** | Telecom technology-type topics | Telecom-specific/type vocabularies and semantic-layer assets | Telecom technology-type ontology axioms |
 | **2.3d** | Operator/domain-specific extension boundary | Domain-specific namespace and README stubs only; operator content remains out of scope | Domain-specific namespace and README stubs only; operator content remains out of scope |
 | **2.4** | Cross-model relationships and interoperability | Concept-graph edge-kind inventory, directionality and cardinality rules | External ontology mappings, alignment assertions and mapping provenance |
 | **2.5** | Lifecycle and compatibility governance | Vocabulary lifecycle declarations, ownership and deprecation/replacement paths | Ontology lifecycle, versioning and compatibility declarations |
@@ -195,9 +193,9 @@ This proposal PR ships ONLY:
 ## Risks
 
 1. **Over-decomposition of the reusable subset.** Risk: the natively-reusable set becomes so large it is no longer "minimal at first." Mitigation: hard cap of 5–8 topics for Phase 2.3b; selection criteria must clear "used in at least one other sector candidate" bar or be on a documented cross-sector roadmap.
-2. **Upper-ontology choice contention.** Risk: the telecom community debates BFO vs DOLCE vs SUMO vs TMForum's own foundational model. Mitigation: sector-tenet `03-upper-ontology-declaration.md` cites the choice and the rationale; federation does not override.
+2. **Upper-ontology choice contention.** Risk: the telecom community debates BFO vs DOLCE vs SUMO vs TMForum's own foundational model. Mitigation: D-03 requires a documented comparison and explicit approval; no candidate is preselected.
 3. **Reusable-extraction thrash.** Risk: as more sectors land, the reusable subset needs re-classification. Mitigation: lifecycle policy (Axiom 3) governs re-classification as a deprecation event with mapping-to-replacement.
-4. **Cross-sector mapping scope creep.** Risk: TMForum SID, 3GPP, GSMA, ONF, MEF, ETSI ZSM, ODA — too many to map in one cycle. Mitigation: Phase 2.4 maps the three D-07 approved mapping-target selections only; additional mappings ship in Phase 7+ per sector.
+4. **Cross-sector mapping scope creep.** Risk: TMForum SID, 3GPP, GSMA, ONF, MEF, ETSI ZSM, ODA — too many to map in one cycle. Mitigation: Phase 2.4 maps the D-07 approved mapping-target selections only; additional mappings ship in a separately approved later sector phase.
 5. **Drift from ESA side.** Risk: EO-02 area + reusability split diverges from ESA-02 area + reusability split. Mitigation: paired CRs with shared decision D-01 (area + reusability classification scheme); the two sectors mirror each other in concept-graph edges vs formal axioms.
 6. **Empty Phase 2.1 perception.** Risk: Phase 2.1 (sector README + sector declaration tenet) looks trivial. Mitigation: the sector README carries the area + reusability classification framework, which is the structural foundation — every subsequent axiom file inherits from it.
 
