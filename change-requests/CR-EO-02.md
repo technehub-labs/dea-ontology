@@ -4,12 +4,13 @@
 
 ## Status
 
-- **State:** Proposed — awaiting explicit Proceed / numbered picks.
+- **State:** Proposed — paired phase plan and decision register reconciled; implementation awaits explicit phase selection and required decisions.
 - **Series tag:** `CR-EO` (Enterprise Ontology).
 - **Sibling CR:** `CR-ESA-02` (telecom-operator semantic architecture asset) — same phase boundaries.
 - **Predecessors:** `CR-EO-01` (Phase 1 MERGED — `802c183` on `technehub-labs/dea-ontology`); `CR-AR-01` (Phase 1 MERGED — assessment-registry scope extension runtime enables `asset_class: ontological` registration).
 - **Successors (parked):** CR-EO-03 (cloud service provider sector — paired with CR-ESA-03); CR-EO-04 (Phase 4 promotion of `dea-catalog-ontologies` — fintech + healthcare); CR-EO-05 (Phase 6 EO Maturity Assessment on `Assessment-Models/dea-catalog-assessment-tools`).
 - **Visibility target:** Private at land; promoted to public after this Phase ships (mirroring ESA-1 / EO-1 promotion pattern).
+- **Phase authority:** Shared phase plan and decision register in this CR are mirrored in CR-ESA-02; paired PRs are required for each phase.
 
 ## Primary objective
 
@@ -41,7 +42,7 @@ This CR implements that directive.
 
 | Subset | Definition | Cross-sector reuse |
 |---|---|---|
-| **natively-reusable big topics** | Subject matter that is **the same** across multiple sectors and therefore should be authored once and imported (not redefined). Examples: charging / billing primitives, identity / authentication primitives, observability / AIOps primitives, network-as-a-service primitives, message-bus / event-stream primitives. | Strong candidates for promotion to `technehub-labs/eo-shared-technology-primitives` (a sibling repo) or to the parent EO repo's `axioms/` extension. |
+| **natively-reusable big topics** | Subject matter that is **the same** across multiple sectors and therefore should be authored once and imported (not redefined). Examples: charging / billing primitives, identity / authentication primitives, observability / AIOps primitives, network-as-a-service primitives, message-bus / event-stream primitives. | Potential candidates for promotion to a governed shared-primitive authority; the location and ownership are decided under D-06 before Phase 2.3b. |
 | **technology-type** | Subject matter that is **telecom-specific** but reusable within the telecom sector across multiple operators / vendors. Examples: 3GPP-defined network functions (AMF, SMF, UPF), TMForum SID entities (Customer, Service, Resource), GSMA-defined identifiers (IMSI, MSISDN, ICCID). | Sector-internal reuse. Not promoted to cross-sector. |
 | **domain-specific** | Single-operator or single-deployment concerns (vendor-specific configuration, deployment-instance identifiers, internal-only topology). | Not reused. Lives only in operator-private extensions. |
 
@@ -55,35 +56,16 @@ This CR implements that directive.
 
 ### In scope
 
-- **Phase 2.1 — `sectors/telecom-operator/` directory tree.** Per the `SECTOR-INDEX.md` convention, the directory contains `README.md`, `tenets/`, `ontology/`, `mappings/`, `registry-entry.yaml`. Empty stubs are *not* acceptable: the Phase 2 deliverable is content, not scaffolding.
-- **Phase 2.2 — `tenets/` content.** Sector-specific tenet extensions to all three base EO tenets, with full ECF derivation tables mirroring the base-axiom derivation style. The sector tenet extensions explicitly declare:
-  - The area + reusability classification of every axiom the sector adds.
-  - The upper-ontology choice (or `none`) for the sector.
-  - The reasoning-profile declaration for the sector.
-  - The cross-sector mapping declarations for natively-reusable big topics.
-- **Phase 2.3 — `ontology/` content.** Formal OWL/RDF axiom files, organised by area:
-  - `ontology/business/` — business-area axioms (Customer, Product, Service, Order, Bill, Regulatory Obligation, …).
-  - `ontology/technology/reusable/` — natively-reusable big topics (charging primitives, identity primitives, observability primitives, …).
-  - `ontology/technology/type/` — telecom-type axioms (3GPP NFs, TMForum SID entities, GSMA identifiers, …).
-  - `ontology/technology/domain/` — domain-specific stubs (intentionally minimal; placeholder namespace + README only; populated by operator-private extensions).
-- **Phase 2.4 — `mappings/` content.** Declared mappings to:
-  - TMForum SID / ODA (Information Framework v6+).
-  - 3GPP TS 28.x (management / orchestration).
-  - GSMA identifiers.
-  - (Per the Pick 3 decision below — see Design Constraints.)
-- **Phase 2.5 — `oecc:` header.** Every ontology file ships an `oecc:` header declaring upper ontology, profile, namespace, versioning, owner (per Axiom 1).
-- **Phase 2.6 — `registry-entry.yaml`.** Registration record for `Assessment-Models/assessment-registry` under `asset_class: ontological`, with `compatibility` block declaring axes per `axes/catalog.yaml` (CR-AR-01 Phase 1).
-- **Phase 2.7 — paired ESA sector content.** ESA-02 (CR-ESA-02) ships the parallel semantic-layer architecture for the same sector, with the same area + reusability split reflected in its semantic-layer stack and vocabulary governance.
+- The paired phases defined in the Shared phase plan and governed by the Shared decision register.
+- EO owns formal ontological commitments, OWL/RDF axioms, ontology imports, upper-ontology alignment, reasoning-profile declaration, ontology lifecycle and external ontology mappings.
+- ESA owns the semantic-architecture organisation and semantic-layer assets. EO provides the formal definitions and mapping assertions that ESA may reference; it does not duplicate ESA vocabulary, taxonomy, thesaurus or KG records.
 
-### Out of scope (handled by sibling CRs)
+### Out of scope
 
-- ESA-side semantic assets for the same sector → CR-ESA-02 (paired).
-- Cloud service provider sector → CR-EO-03 / CR-ESA-03 (next pair).
-- `dea-catalog-ontologies` promotion (fintech + healthcare) → CR-EO-04 / CR-ESA-04 (Phase 4).
-- Upper-ontology convention document (`patterns/UPPER-ONTOLOGY-CONVENTIONS.md`) → EO-01 Phase 5.
-- Ontology-engineering playbook (`BUILD-A-SPECIALIZED-ONTOLOGY.md` full prose) → EO-01 Phase 5.
-- EO Maturity Assessment → CR-EO-05 (Phase 6).
-- Additional sectors (banking, healthcare, government) → Phase 7.
+- ESA-side semantic-layer architecture and vocabulary/graph assets, owned by CR-ESA-02.
+- Other sectors, including cloud service providers, banking, healthcare and government, which require separate paired CRs.
+- Operator-private production ontologies, configurations and deployment-instance data. Phase 2.3d establishes extension boundaries only.
+- Registry admission decisions, which remain owned by Assessment Registry even when both sector repositories provide registration material.
 
 ## Boundaries with sibling CRs
 
@@ -93,7 +75,7 @@ This CR implements that directive.
 | Telecom formal OWL/RDF axioms + area + reusability split | EO-02 | ESA-02 semantic-layer architecture references EO-02 area split |
 | Sector upper-ontology choice + reasoning profile | EO-02 | ESA-02 vocabulary governance respects EO-02 profile |
 | Sector lifecycle policy (semver + mapping-to-replacement) | EO-02 | ESA-02 vocabulary lifecycle policy aligns with EO-02 ontology lifecycle |
-| Cross-sector reusable technology primitives | EO-02 (extracted to `eo-shared-technology-primitives` or EO `axioms/reusable/` per Pick 4) | ESA-02 vocabulary governance for shared primitives |
+| Cross-sector reusable technology primitives | EO-02 (at the location selected under D-06) | ESA-02 vocabulary governance for shared primitives |
 | Cross-ontology mappings (TMForum SID, 3GPP, GSMA, …) | EO-02 | Mappings are EO assets (formal); ESA references them in concept-graph topology |
 | Registry entry for telecom sector | EO-02 + ESA-02 (paired) | Both register through AR (CR-AR-01) |
 | Phase 4 promotion of `dea-catalog-ontologies` | CR-EO-04 / CR-ESA-04 | Telecom patterns inform promotion mechanics |
@@ -102,12 +84,12 @@ This CR implements that directive.
 
 1. **Two-axis split is non-negotiable.** Per the 2026-08-27 directive. Every axiom file declares its area (`business-area` or `technology-area`) and its reusability classification (`reusable` / `type` / `domain`) in the `oecc:` header. Violations are non-conformant by definition.
 2. **No conflation across the split.** Business-area axioms must not import technology-area axioms; technology-area axioms may import business-area axioms only when the technology serves the business (e.g. a charging-service axiom may reference the Product entity in business-area). The directionality is one-way: business-area is upstream.
-3. **Reusable subset is minimal at first.** The initial telecom sector declares at most 5–8 natively-reusable big topics. The selection criteria are explicit (see Phase 2.2 below) — every topic must clear the "used in at least one other sector candidate" bar, or be on a documented roadmap for cross-sector use.
+3. **Reusable subset is minimal at first.** The initial telecom sector declares at most 5–8 natively-reusable big topics. The selection criteria are explicit (see decision D-05; decision gate Phase 2.3b) — every topic must clear the "used in at least one other sector candidate" bar, or be on a documented roadmap for cross-sector use.
 4. **`oecc:` header on every axiom file.** Per Axiom 1 of EO-01 — this is structural, not optional. The `oecc:` header includes the area + reusability classification per Constraint 1.
 5. **Lifecycle policy per Axiom 3 of EO-01.** Semver (breaking axiom change = major bump); mapping-to-replacement declared for any deprecation.
-6. **Methodical + incremental.** Per the 2026-08-27 directive. Each phase lands in a single PR with full scorecard + verification; no big-bang rollouts.
+6. **Methodical + incremental.** Per the 2026-08-27 directive. Each phase lands as a coordinated ESA/EO delivery unit, normally one PR per repository, with full scorecard + verification; no big-bang rollouts.
 7. **No content outside the telecom sector.** This CR ships telecom content only. Cloud-service-provider and other sectors are deferred to CR-EO-03+.
-8. **Land-as-authored.** This CR doc ships verbatim into `change-requests/CR-EO-02.md`. Sector content lands in paired ESA/EO sector folders; both go through a phase-pick review before any Phase 2.x PR is opened.
+8. **Land-as-authored.** This CR doc ships verbatim into `change-requests/CR-EO-02.md`. Sector content lands in paired ESA/EO sector folders; both follow the shared decision register and paired phase-gate review before any Phase 2.x PR is opened.
 
 ## Phasing rule (per the 2026-08-27 directive)
 
@@ -115,9 +97,9 @@ Every Phase 2.x PR for the telecom-operator sector MUST satisfy four explicit, v
 
 | # | Condition | What it produces (visible artifact) | Why |
 |---|---|---|---|
-| **PR-1** | **Visible deliverable.** Each PR ships a checked-in artifact (file, manifest, registry entry, diagram) — not merely a doc or plan. | The diff for the PR is the deliverable; reading the diff shows the split in action. | Splits that live only in docs drift. The artifact is the proof. |
+| **PR-1** | **Visible deliverable.** Each PR ships a governed, reviewable artifact. For Phase 2.1, the sector README and declaration tenet are the formal declaration artifacts; later phases add semantic-layer or ontology records, mappings and manifests as specified. | The diff for the PR is the deliverable; reading the diff shows the split in action. | Splits that live only in docs drift. The artifact is the proof. |
 | **PR-2** | **Visible evolution path.** Each PR's `CHANGELOG.md` entry in `sectors/telecom-operator/` shows the prior state → new state delta in tabular form, naming every class / property / vocabulary / axiom that changed. | A row per PR with columns `what`, `where` (ECF cell / axiom / edge kind), `area` (business / technology-reusable / technology-type / technology-domain), `why`, `impact on reusable subset` (none / added / reclassified / deprecated). | Evolution cannot be managed if it is not visible. The table makes the split auditable. |
-| **PR-3** | **Visible split.** The PR diff must demonstrate the area + reusability classification for every new artifact: the `oecc:` header on every axiom file; the frontmatter / metadata block on every semantic-layer file; the directory placement under `ontology/{business,technology/{reusable,type,domain}}/`. | One PR cannot add a business-area axiom that *also* declares itself technology-reusable — the split is enforced by the directory + the header, not by convention. | Conflation across the split is the failure mode the directive targets; making it visible prevents it. |
+| **PR-3** | **Visible split.** The PR diff must demonstrate the area + reusability classification for every new artifact: the `oecc:` header on every ontology file from its first introduction; the frontmatter / metadata block on every semantic-layer file from its first introduction; the directory placement under `ontology/{business,technology/{reusable,type,domain}}/`. | One PR cannot add a business-area axiom that *also* declares itself technology-reusable — the split is enforced by the directory + the header, not by convention. | Conflation across the split is the failure mode the directive targets; making it visible prevents it. |
 | **PR-4** | **Visible evolution path before content lands.** Phase 2.1 (sector README + sector declaration tenet) explicitly shows the evolution path of the sector: the order in which subsequent phases add content, the reusability-subset boundary that gates Phase 2.3b, the cross-sector candidate list. Phase 2.2 (tenet extensions) explicitly shows the evolution path of each tenet extension: which base axiom it extends, which ECF cells it populates, what triggers a reclassification. | A reader of `sectors/telecom-operator/README.md` + `tenets/` files can answer "what changes next, and why" without reading the CR doc. | Evolution managed visibly is evolution managed. The CR is a planning artifact; the sector folder is the running record. |
 
 ### PR-gate checklist (every Phase 2.x PR)
@@ -127,9 +109,9 @@ Each PR's description MUST include:
 ```
 ## PR-gate checklist (CR-EO-02 / CR-ESA-02 Phasing rule)
 
-- [ ] PR-1 — Visible deliverable: list every new file under `sectors/telecom-operator/...` with a one-line summary
+- [ ] PR-1 — Visible deliverable: list every new governed artifact under `sectors/telecom-operator/...` with a one-line summary; Phase 2.1 declaration documents qualify as the formal artifacts
 - [ ] PR-2 — Visible evolution path: include a CHANGELOG.md delta table (what / where / area / why / impact on reusable subset)
-- [ ] PR-3 — Visible split: confirm every new artifact has its area + reusability classification declared in header / frontmatter / directory placement
+- [ ] PR-3 — Visible split: confirm the Phase 2.1 declaration records the classification; from Phase 2.3 onward confirm each ontology / semantic artifact has classification in header / frontmatter / directory placement
 - [ ] PR-4 — Visible evolution path before content lands: confirm the previous phase's evolution-path declaration is updated by this PR (cite the file + line)
 ```
 
@@ -148,24 +130,53 @@ Reclassification is **not** a silent rename; it is a first-class lifecycle event
 
 
 
-## Phase plan
+## Shared phase plan
 
-Each phase is one future PR. Phase 2.1 lands first; Phase 2.7 (paired ESA content) lands last in this CR cycle.
+CR-ESA-02 and CR-EO-02 are delivered as paired, phase-aligned changes. A phase may contain repository-specific artifacts, but both sides must be reviewed together and their paired PRs must identify the same phase. There is no separate final phase in which one repository retroactively delivers the other's work.
 
-| Phase | Scope | First deliverable |
-|---|---|---|
-| **2.1** | `sectors/telecom-operator/` directory + `README.md` declaring the area + reusability split, the upper-ontology choice, and the reasoning-profile declaration | Sector README + `tenets/01-sector-declaration.md` |
-| **2.2** | Sector tenet extensions (extensions to base Tenets 1, 2, 3 of EO-01 with ECF derivation, area + reusability classification per tenet) | `tenets/02-tenet-extensions.md` + `tenets/03-upper-ontology-declaration.md` |
-| **2.3a** | Business-area ontology axioms (Customer, Product, Service, Order, Bill, Regulatory Obligation) | `ontology/business/*.owl` with `oecc:` headers |
-| **2.3b** | Technology-area: reusable big topics (charging primitives, identity primitives, observability primitives, network-as-a-service primitives) | `ontology/technology/reusable/*.owl` with `oecc:` headers |
-| **2.3c** | Technology-area: telecom-type axioms (3GPP NFs, TMForum SID entities, GSMA identifiers) | `ontology/technology/type/*.owl` with `oecc:` headers |
-| **2.3d** | Technology-area: domain-specific stubs (namespace + README only; populated by operator-private extensions) | `ontology/technology/domain/README.md` + empty stub files |
-| **2.4** | Cross-ontology mappings (TMForum SID, 3GPP TS 28.x, GSMA — per Pick 3) | `mappings/*.ttl` (Turtle mappings) |
-| **2.5** | Per-file `oecc:` headers across all axiom files (incremental; included in 2.3a–2.3d) | Headers + `oecc-schema.md` reference |
-| **2.6** | `registry-entry.yaml` + sector entry on `Assessment-Models/assessment-registry` under `asset_class: ontological` | PR on AR repo (cross-repo) |
-| **2.7** | **Paired CR-ESA-02 deliverable** — telecom-operator semantic-layer architecture (vocabularies, taxonomy, thesaurus, concept-graph edges), area + reusability split reflected | Cross-repo PR on `technehub-labs/dea-semantic-architecture` |
+| Phase | Shared objective | ESA deliverable | EO deliverable |
+|---|---|---|---|
+| **2.1** | Sector declaration and evolution path | sectors/telecom-operator/README.md; tenets/01-sector-declaration.md; sector CHANGELOG.md | sectors/telecom-operator/README.md; tenets/01-sector-declaration.md; sector CHANGELOG.md |
+| **2.2** | Sector commitments and foundational declarations | Extensions to the three ESA tenets, with ECF derivations and area/reusability implications | Extensions to the three EO tenets, with ECF derivations; upper-ontology and reasoning-profile decisions recorded here |
+| **2.3a** | Business-area semantic foundation | Business vocabularies, taxonomy, thesaurus and KG assertions | Business-area ontology axioms |
+| **2.3b** | Natively reusable technology topics | ESA semantic-layer assets that reference, never copy, the shared primitives selected under D-06 | Reusable technology ontology axioms and their shared-primitive import/reference contract |
+| **2.3c** | Telecom technology-type topics | Telecom-specific/type vocabularies and semantic-layer assets | Telecom technology-type ontology axioms |
+| **2.3d** | Operator/domain-specific extension boundary | Domain-specific namespace and README stubs only; operator content remains out of scope | Domain-specific namespace and README stubs only; operator content remains out of scope |
+| **2.4** | Cross-model relationships and interoperability | Concept-graph edge-kind inventory, directionality and cardinality rules | External ontology mappings, alignment assertions and mapping provenance |
+| **2.5** | Lifecycle and compatibility governance | Vocabulary lifecycle declarations, ownership and deprecation/replacement paths | Ontology lifecycle, versioning and compatibility declarations |
+| **2.6** | Coordinated registry publication | ESA semantic asset registration material and paired registry submission | EO ontological asset registration material and paired registry submission |
 
-**Recommended first phase:** Phase 2.1 (sector README + sector-declaration tenet) — establishes the area + reusability classification framework without committing to specific axiom content yet. Subsequent phases layer content on top.
+**Phase 2.1 is deliberately limited to declaration.** It does not decide the upper ontology, reasoning profile, reusable-topic membership, mapping targets, or registry schema. Those decisions are recorded in the decision register below and resolved at their assigned phase gates.
+
+**Per-file metadata is incremental, not deferred.** Every ontology file introduced in Phases 2.3a–2.3d must carry the required oecc header from its first commit. The same applies to ESA semantic-layer metadata and area/reusability classification. Phase 2.5 governs lifecycle policy; it is not a catch-up phase for missing structural metadata.
+
+**Paired delivery rule:** each phase is one coordinated delivery unit. Where implementation requires two PRs, both PR descriptions reference the paired PR, use the same phase identifier, and are reviewed against the same decision register and phase acceptance criteria. Phase 2.6 additionally requires coordination with Assessment Registry; a local manifest is not registry admission.
+
+## Shared decision register
+
+The following numbered decisions replace the informal and undefined numbered-pick references in the original drafts. The register is authoritative for both CRs. A decision is not considered selected merely because options or a recommendation are documented here. Unless marked baseline, it remains open until explicitly approved in the paired CR review.
+
+| ID | Decision | Options / decision criteria | Decision gate | Status |
+|---|---|---|---|---|
+| **D-01** | Area and reusability classification | Baseline: business-area versus technology-area; only the technology area is subdivided into reusable, type and domain. Classification is mutually exclusive for each asset at a given version. | Phase 2.1 | **Baseline agreed by this paired CR** |
+| **D-02** | Sector ownership and accountable design authority | Name a sector asset owner and accountable review authority; if no named design partner is available, retain an explicit unassigned/TBD state and do not imply approval or ownership. | Before Phase 2.1 merge | **Open** |
+| **D-03** | Upper-ontology alignment | Options include no external upper ontology (none) or a justified alignment to a named upper ontology. Evaluate semantic fit, licensing, governance, interoperability and migration cost. No candidate is preselected. | Phase 2.2 | **Open** |
+| **D-04** | Reasoning profile | Select a profile only after ontology scope, expressivity needs, expected scale and reasoner/tool support are assessed. OWL 2 EL is a candidate, not a default decision. | Phase 2.2, before Phase 2.3a ontology axioms | **Open** |
+| **D-05** | Reusable technology-topic selection | Select no more than 5–8 initial topics. Each must be demonstrably cross-sector reusable or supported by a documented cross-sector roadmap; distinguish genuinely shared concepts from telecom-specific implementations. | Phase 2.3b | **Open** |
+| **D-06** | Shared primitive location and authority | Choose either a dedicated eo-shared-technology-primitives repository or a governed reusable area in dea-ontology. Decide ownership, identifiers, versioning, imports and change control before reusable axioms are authored. ESA references the selected authority; it does not copy its definitions. | Before Phase 2.3b | **Open** |
+| **D-07** | External mapping targets and scope | Candidate sources include TM Forum SID, 3GPP, GSMA and other justified standards. Select a bounded target set using authority, version availability, licensing, scope relevance and mapping maintenance cost. Do not infer endorsement of ODA or any candidate source. | Phase 2.4 | **Open** |
+| **D-08** | Lifecycle ownership and compatibility policy | Assign accountable owners; define versioning, compatibility, deprecation, replacement and provenance rules consistently for vocabularies and ontology assets. | Phase 2.5 | **Open** |
+| **D-09** | Registry publication contract | Confirm eligible asset classes, required manifest fields, compatibility axes and admission workflow with Assessment Registry. Local files do not constitute registry admission. | Phase 2.6 | **Open** |
+
+### Decision control
+
+1. D-01 is the agreed architectural baseline and must be reflected consistently in both sector declarations.
+2. D-02 must be resolved before Phase 2.1 is merged; an explicit TBD may be recorded only if the governance authority accepts an unassigned owner state.
+3. D-03 and D-04 must be resolved before formal ontology axioms are authored in Phase 2.3a.
+4. D-05 and D-06 must be resolved before Phase 2.3b.
+5. D-07 must be resolved before Phase 2.4 mappings are authored.
+6. D-08 and D-09 must be resolved before Phase 2.5 and Phase 2.6 respectively.
+7. Any change to a selected decision is a governed change recorded in both CRs and the relevant sector changelogs. A decision in one repository does not silently amend the paired repository.
 
 ## Definition of Done for this proposal PR
 
@@ -180,19 +191,15 @@ This proposal PR ships ONLY:
 ## Risks
 
 1. **Over-decomposition of the reusable subset.** Risk: the natively-reusable set becomes so large it is no longer "minimal at first." Mitigation: hard cap of 5–8 topics for Phase 2.3b; selection criteria must clear "used in at least one other sector candidate" bar or be on a documented cross-sector roadmap.
-2. **Upper-ontology choice contention.** Risk: the telecom community debates BFO vs DOLCE vs SUMO vs TMForum's own foundational model. Mitigation: sector-tenet `03-upper-ontology-declaration.md` cites the choice and the rationale; federation does not override.
+2. **Upper-ontology choice contention.** Risk: the telecom community debates BFO vs DOLCE vs SUMO vs TMForum's own foundational model. Mitigation: D-03 requires a documented comparison and explicit approval; no candidate is preselected.
 3. **Reusable-extraction thrash.** Risk: as more sectors land, the reusable subset needs re-classification. Mitigation: lifecycle policy (Axiom 3) governs re-classification as a deprecation event with mapping-to-replacement.
-4. **Cross-sector mapping scope creep.** Risk: TMForum SID, 3GPP, GSMA, ONF, MEF, ETSI ZSM, ODA — too many to map in one cycle. Mitigation: Phase 2.4 maps the three Pick-3 selections only; additional mappings ship in Phase 7+ per sector.
-5. **Drift from ESA side.** Risk: EO-02 area + reusability split diverges from ESA-02 area + reusability split. Mitigation: paired CRs with shared Pick 1 (area + reusability classification scheme); the two sectors mirror each other in concept-graph edges vs formal axioms.
+4. **Cross-sector mapping scope creep.** Risk: TMForum SID, 3GPP, GSMA, ONF, MEF, ETSI ZSM, ODA — too many to map in one cycle. Mitigation: Phase 2.4 maps the D-07 approved mapping-target selections only; additional mappings ship in a separately approved later sector phase.
+5. **Drift from ESA side.** Risk: EO-02 area + reusability split diverges from ESA-02 area + reusability split. Mitigation: paired CRs with shared decision D-01 (area + reusability classification scheme); the two sectors mirror each other in concept-graph edges vs formal axioms.
 6. **Empty Phase 2.1 perception.** Risk: Phase 2.1 (sector README + sector declaration tenet) looks trivial. Mitigation: the sector README carries the area + reusability classification framework, which is the structural foundation — every subsequent axiom file inherits from it.
 
-## Decision points deferred to later phases
+## Decision status
 
-- Specific reusable big topics (Phase 2.3b).
-- Upper-ontology choice rationale (Phase 2.2 — `tenets/03-upper-ontology-declaration.md`).
-- Mapping-target selection (Phase 2.4 — restricted to Pick 3 picks).
-- Owner of the telecom sector ontology (Phase 2.1 — needs a design partner; placeholder `tbd` until a partner is identified).
-- Reasoning-profile choice (Phase 2.3a — likely `OWL 2 EL` for telecom-scale; rationale in sector-tenet).
+Decision status and approval gates are maintained in the shared decision register above. No open decision is silently treated as selected.
 
 ## References
 
